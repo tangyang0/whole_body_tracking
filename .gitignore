@@ -42,3 +42,6 @@ _build
 
 **/assets/
 artifacts/
+
+# Dataset
+LAFAN1_Retargeting_Dataset/

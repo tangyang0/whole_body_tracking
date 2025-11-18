@@ -87,6 +87,8 @@ Note: The reference motion should be retargeted and use generalized coordinates 
 
 ```bash
 python scripts/csv_to_npz.py --input_file {motion_name}.csv --input_fps 30 --output_name {motion_name} --headless
+python scripts/csv_to_npz.py --input_file ./LAFAN1_Retargeting_Dataset/g1/dance1_subject1.csv --input_fps 30 --output_name LAFAN1_Retargeting_Dataset-g1-dance1_subject1 --headless
+python scripts/csv_to_npz.py --input_file LAFAN1_Retargeting_Dataset/g1/walk1_subject1.csv --input_fps 30 --output_name LAFAN1_Retargeting_Dataset-g1-walk1_subject1 --headless
 ```
 
 This will automatically upload the processed motion file to the WandB registry with output name {motion_name}.
@@ -95,6 +97,8 @@ This will automatically upload the processed motion file to the WandB registry w
 
 ```bash
 python scripts/replay_npz.py --registry_name={your-organization}-org/wandb-registry-motions/{motion_name}
+python scripts/replay_npz.py --registry_name=yang-tang000-shanghai-jiao-tong-university-org/wandb-registry-motions/LAFAN1_Retargeting_Dataset-g1-dance1_subject1
+python scripts/replay_npz.py --registry_name=yang-tang000-shanghai-jiao-tong-university-org/wandb-registry-motions/LAFAN1_Retargeting_Dataset-g1-walk1_subject1
 ```
 
 - Debugging
@@ -109,6 +113,12 @@ python scripts/replay_npz.py --registry_name={your-organization}-org/wandb-regis
 python scripts/rsl_rl/train.py --task=Tracking-Flat-G1-v0 \
 --registry_name {your-organization}-org/wandb-registry-motions/{motion_name} \
 --headless --logger wandb --log_project_name {project_name} --run_name {run_name}
+python scripts/rsl_rl/train.py --task=Tracking-Flat-G1-v0 \
+--registry_name yang-tang000-shanghai-jiao-tong-university-org/wandb-registry-motions/LAFAN1_Retargeting_Dataset-g1-dance1_subject1 \
+--headless --logger wandb --log_project_name LAFAN1_Retargeting_Dataset-g1-dance1_subject1 --run_name {dance1_subject1} --device cuda:0
+python scripts/rsl_rl/train.py --task=Tracking-Flat-G1-v0 \
+--registry_name yang-tang000-shanghai-jiao-tong-university-org/wandb-registry-motions/LAFAN1_Retargeting_Dataset-g1-walk1_subject1 \
+--headless --logger wandb --log_project_name LAFAN1_Retargeting_Dataset-g1-walk1_subject1 --run_name {walk1_subject1} --device cuda:1
 ```
 
 ### Policy Evaluation
@@ -117,6 +127,8 @@ python scripts/rsl_rl/train.py --task=Tracking-Flat-G1-v0 \
 
 ```bash
 python scripts/rsl_rl/play.py --task=Tracking-Flat-G1-v0 --num_envs=2 --wandb_path={wandb-run-path}
+python scripts/rsl_rl/play.py --task=Tracking-Flat-G1-v0 --num_envs=2 --wandb_path=yang-tang000-shanghai-jiao-tong-university/LAFAN1_Retargeting_Dataset-g1-dance1_subject1/runs/6pv22ivu/model_9000.pt --device=cuda:2
+python scripts/rsl_rl/play.py --task=Tracking-Flat-G1-v0 --num_envs=2 --wandb_path=yang-tang000-shanghai-jiao-tong-university/LAFAN1_Retargeting_Dataset-g1-walk1_subject1/runs/ro859q2j/model_8500.pt --device=cuda:2
 ```
 
 The WandB run path can be located in the run overview. It follows the format {your_organization}/{project_name}/ along

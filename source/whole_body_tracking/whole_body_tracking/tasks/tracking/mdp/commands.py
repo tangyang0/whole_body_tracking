@@ -277,6 +277,7 @@ class MotionCommand(CommandTerm):
         )
 
     def _update_command(self):
+        # Tracking objects are relative poses of bodies relative to anchor points, which are different from those in paper.
         self.time_steps += 1
         env_ids = torch.where(self.time_steps >= self.motion.time_step_total)[0]
         self._resample_command(env_ids)
